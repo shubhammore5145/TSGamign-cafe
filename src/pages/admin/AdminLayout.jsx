@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { adminLogout, isAdminLoggedIn, isStaffLoggedIn, getStaffUser } from '../../utils/adminAuth';
 import {
@@ -16,16 +16,64 @@ import {
   ExternalLink,
   Coffee,
   Contact,
+  Volume2,
+  VolumeX,
+  BellRing,
 } from 'lucide-react';
 import { useBookingAutoManager } from '../../hooks/useBookingAutoManager';
+import { useSessionAlarmWatcher } from '../../hooks/useSessionAlarmWatcher';
+import {
+  subscribeTimerAudioState,
+  setSoundEnabled,
+  unlockTimerAudio,
+  testTimerSound,
+} from '../../utils/timerAlarmAudio';
+import { useToast } from '../../context/ToastContext';
 import './Admin.css';
 
 export default function AdminLayout() {
   // Real-time automatic manager: auto-frees PS console & marks booking completed when time ends
   useBookingAutoManager();
+  // Global 30-second timer sound & background/screen-off alert watcher across all admin tabs
+  const { runningCount, criticalCount } = useSessionAlarmWatcher();
+  const toast = useToast();
 
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [audioState, setAudioState] = useState({
+    enabled: true,
+    unlocked: false,
+    keepAliveActive: false,
+    notificationPermission: 'default',
+  });
+
+  useEffect(() => {
+    return subscribeTimerAudioState(setAudioState);
+  }, []);
+
+  const handleToggleSound = async () => {
+    if (!audioState.enabled) {
+      setSoundEnabled(true);
+      await unlockTimerAudio({ requestNotification: true, playConfirmBeep: true });
+      toast.success('30s Sound Alert ON 🔊', 'Timer alarm will ring at 30 seconds left (even with screen off).');
+      return;
+    }
+
+    if (!audioState.unlocked) {
+      await unlockTimerAudio({ requestNotification: true, playConfirmBeep: true });
+      toast.success('Background Alarm Armed 🔔', 'Screen-off 30s sound & vibration alerts are now active!');
+      return;
+    }
+
+    setSoundEnabled(false);
+    toast.info('Timer Sound Muted 🔇', '30-second audio alarms are muted.');
+  };
+
+  const handleArmBackgroundSound = async () => {
+    setSoundEnabled(true);
+    await testTimerSound();
+    toast.success('30s Sound Armed! 🔊', 'Test alarm played. Sound will ring even if screen is locked.');
+  };
 
   const isAdmin = isAdminLoggedIn();
   const isStaff = isStaffLoggedIn();
@@ -191,11 +239,63 @@ export default function AdminLayout() {
               {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
             <span className="admin-topbar__title">
-              ⚡ TS Gaming Café
+              ⚡ TS Gaming<span className="admin-topbar__title-suffix"> Café</span>
             </span>
           </div>
 
           <div className="admin-topbar__user">
+            {/* 30s Timer Sound Control Pill */}
+            <div className="admin-sound-controls">
+              <button
+                type="button"
+                className={`admin-sound-pill ${
+                  !audioState.enabled
+                    ? 'is-muted'
+                    : !audioState.unlocked
+                    ? 'is-needs-arm'
+                    : criticalCount > 0
+                    ? 'is-ringing'
+                    : 'is-armed'
+                }`}
+                onClick={handleToggleSound}
+                title={
+                  !audioState.enabled
+                    ? 'Timer 30s Sound Muted — Tap to Unmute'
+                    : !audioState.unlocked
+                    ? 'Tap to arm 30s timer sound for screen-off mode'
+                    : '30s Timer Sound ON (Works even with phone screen off) — Tap to Mute'
+                }
+              >
+                {!audioState.enabled ? (
+                  <VolumeX size={14} />
+                ) : !audioState.unlocked ? (
+                  <BellRing size={14} />
+                ) : (
+                  <Volume2 size={14} />
+                )}
+                <span className="admin-sound-pill__label">
+                  {!audioState.enabled
+                    ? 'Muted'
+                    : !audioState.unlocked
+                    ? 'Arm 30s'
+                    : '30s ON'}
+                </span>
+                {audioState.enabled && audioState.unlocked && audioState.keepAliveActive && (
+                  <span className="admin-sound-live-dot" title="Screen-off keep-alive active" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                className="admin-sound-test-btn"
+                onClick={handleArmBackgroundSound}
+                title="Test 30-second Alarm Sound & Notification"
+                aria-label="Test timer alarm sound"
+              >
+                Test
+              </button>
+            </div>
+
             {/* Role Chip */}
             <div className={`admin-topbar__role-chip ${isAdmin ? 'is-admin' : ''}`}>
               <div className="admin-topbar__role-avatar">
@@ -207,6 +307,20 @@ export default function AdminLayout() {
             </div>
           </div>
         </header>
+
+        {/* One-tap prompt if a live timer is running & mobile audio needs initial gesture unlock */}
+        {runningCount > 0 && audioState.enabled && !audioState.unlocked && (
+          <button
+            type="button"
+            className="admin-sound-arm-banner"
+            onClick={handleArmBackgroundSound}
+          >
+            <BellRing size={15} />
+            <span>
+              <strong>{runningCount} live timer running</strong> — Tap here once to keep <strong>30s sound alarm</strong> active even when phone screen is OFF
+            </span>
+          </button>
+        )}
 
         {/* Page content rendered by nested routes */}
         <main className="admin-content">

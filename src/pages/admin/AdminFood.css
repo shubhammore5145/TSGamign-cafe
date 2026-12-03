@@ -272,8 +272,8 @@
 
 /* POS Item Card Styling */
 .admin-pos-item-card {
-  background: var(--color-bg-card);
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  background: #0f172a;
+  border: 1.5px solid #1e293b;
   border-radius: 12px;
   padding: 10px;
   cursor: pointer;
@@ -332,6 +332,60 @@
   margin: 0 auto;
 }
 
+.admin-pos-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-pos-header-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.admin-pos-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-pos-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff5500 0%, #ff8800 100%);
+  border: none;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(255, 85, 0, 0.4);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.admin-pos-add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 85, 0, 0.55);
+}
+
+.admin-pos-count-badge {
+  font-size: 0.78rem;
+  color: #ff7700;
+  font-weight: 700;
+}
+
 @media (max-width: 960px) {
   .admin-food-pos-grid {
     display: flex;
@@ -340,27 +394,41 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    overflow-x: hidden;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .admin-pos-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
+    overflow-x: hidden !important;
   }
 
   .admin-pos-item-card {
     padding: 8px !important;
     border-radius: 10px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .admin-pos-item-img-box {
-    height: 105px !important;
+    height: 100px !important;
     padding: 4px !important;
     margin-bottom: 6px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-pos-header-title {
+    font-size: 0.92rem;
+  }
+  .admin-pos-add-btn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
   }
 }
 

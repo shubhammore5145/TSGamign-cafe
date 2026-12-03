@@ -251,3 +251,99 @@ export async function autoSendBookingConfirmation(booking) {
   return { success: false };
 }
 
+/**
+ * Formats WhatsApp Receipt Message for Cafe Food & Beverage Sales
+ */
+export function generateFoodWhatsAppMessage(sale) {
+  if (!sale) return '';
+  const invoiceNum = sale.id ? String(sale.id).slice(-6).toUpperCase() : String(Date.now()).slice(-6);
+  const paymentBadge = sale.paymentMethod === 'cash' ? '💵 Paid via Cash' : '📱 Paid via UPI';
+  const operatorName = (sale.handledBy || 'Staff').replace(/\s*\(Staff\)/gi, '');
+
+  const itemLines = (sale.items || [])
+    .map(
+      (i, idx) =>
+        `  ${idx + 1}. *${i.name}*\n     ${i.quantity} × ₹${i.price} = *₹${i.subtotal || i.price * i.quantity}*`
+    )
+    .join('\n');
+
+  return `🍟 *TS GAMING CAFÉ — FOOD & DRINKS BILL* 🥤
+━━━━━━━━━━━━━━━━━━━━━━
+🧾 *Bill No:* #TS-F${invoiceNum}
+📅 *Date:* ${sale.date || new Date().toISOString().split('T')[0]} (${sale.time || ''})
+👤 *Customer:* ${sale.customerName || 'Walk-in Gamer'}
+🎮 *Table / Station:* ${sale.tableOrStation || 'Counter Desk'}
+━━━━━━━━━━━━━━━━━━━━━━
+📋 *ITEMS BILLED:*
+${itemLines}
+
+━━━━━━━━━━━━━━━━━━━━━━
+💰 *Grand Total:* ₹${Number(sale.totalAmount || 0).toLocaleString('en-IN')}
+💳 *Payment Mode:* ${paymentBadge} ✅
+👨‍💼 *Billed By:* ${operatorName}
+
+📍 *TS Gaming Café*, Waluj, Chhatrapati Sambhajinagar
+📞 *Helpline / Orders:* +91 79724 30951
+🙏 _Thank you for ordering! Enjoy your gaming session!_ 🚀🎮`;
+}
+
+/**
+ * Universal auto-send function for Cafe Food & Beverage Bills:
+ * 1. Checks if customer phone is provided and valid (10-digit).
+ * 2. Attempts direct background delivery via configured WhatsApp Gateway API (Green-API, UltraMsg, Webhook, Meta).
+ * 3. If gateway is not enabled or fails, falls back to opening pre-filled WhatsApp link in browser/app.
+ */
+export async function autoSendFoodBill(sale) {
+  if (!sale) return { success: false, reason: 'No sale data provided' };
+  const phone = sale.customerPhone || sale.phone;
+  const cleanPhone = getClean10Phone(phone);
+  if (!cleanPhone || cleanPhone.length !== 10) {
+    return { success: false, reason: 'No valid 10-digit customer phone provided' };
+  }
+
+  const message = generateFoodWhatsAppMessage(sale);
+  const config = getWhatsAppConfig();
+
+  // 1. If Free 1-Click mode is chosen, open formatted receipt directly (100% Free Forever)
+  if (config.provider === 'free_instant') {
+    try {
+      const waUrl = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
+      if (typeof window !== 'undefined') {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        return { success: true, background: false, provider: 'free_instant', phone: cleanPhone };
+      }
+    } catch (err) {
+      console.warn('[WhatsApp Free Instant] Open failed:', err);
+    }
+    return { success: false };
+  }
+
+  // 2. If Gateway is enabled, attempt background delivery with ZERO manual clicks
+  if (config.enabled) {
+    try {
+      const result = await sendBackgroundWhatsApp({ phone: cleanPhone, message });
+      if (result.success) {
+        console.log('[WhatsApp Auto Delivery] Food bill sent in background via', result.provider);
+        return { success: true, background: true, provider: result.provider, phone: cleanPhone };
+      } else {
+        console.warn('[WhatsApp Auto Delivery] Gateway failed or limit reached, falling back:', result.error || result.reason);
+      }
+    } catch (e) {
+      console.warn('[WhatsApp Auto Delivery] Food bill error:', e);
+    }
+  }
+
+  // 3. Fallback: If gateway not enabled or limit reached, open pre-filled WhatsApp link
+  try {
+    const waUrl = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
+    if (typeof window !== 'undefined') {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      return { success: true, background: false, fallback: true, phone: cleanPhone };
+    }
+  } catch (err) {
+    console.warn('[WhatsApp Fallback] Could not open:', err);
+  }
+
+  return { success: false };
+}
+

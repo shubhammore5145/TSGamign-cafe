@@ -361,18 +361,22 @@ export default function AdminDashboard() {
                 ⚡ STAFF DUTY DESK
               </div>
               <div className="ts-dash-header__brand-title">{staffUser?.name || 'Staff Member'}</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.72rem', color: '#94a3b8' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: '0.74rem', color: '#94a3b8', marginTop: 3 }}>
                 <span>{staffUser?.role || 'Staff Operator'}</span>
                 <span>·</span>
                 <span>⏱️ {staffUser?.shift || 'General Shift'}</span>
                 <span
                   style={{
-                    padding: '1px 7px',
+                    padding: '2px 8px',
                     borderRadius: 999,
-                    fontSize: '0.65rem',
+                    fontSize: '0.66rem',
                     fontWeight: 800,
+                    whiteSpace: 'nowrap',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
                     background: isOnShift ? 'rgba(34, 197, 94, 0.18)' : 'rgba(148, 163, 184, 0.15)',
-                    color: isOnShift ? '#22c55e' : '#94a3b8',
+                    color: isOnShift ? '#22c55e' : '#cbd5e1',
                     border: `1px solid ${isOnShift ? 'rgba(34, 197, 94, 0.4)' : 'rgba(148, 163, 184, 0.3)'}`,
                   }}
                 >
@@ -407,8 +411,17 @@ export default function AdminDashboard() {
             >
               <Coffee size={14} /> 🍔 Cafe POS
             </Link>
-            <Link to="/admin/timer" className="ts-dash-nav-btn">
-              <Clock size={14} /> Big Timer
+            <Link
+              to="/admin/timer"
+              className="ts-dash-nav-btn"
+              style={{
+                background: 'rgba(56, 189, 248, 0.14)',
+                border: '1px solid rgba(56, 189, 248, 0.35)',
+                color: '#38bdf8',
+                fontWeight: 700,
+              }}
+            >
+              <Clock size={14} /> ⏱️ Big Timer
             </Link>
             <button
               type="button"

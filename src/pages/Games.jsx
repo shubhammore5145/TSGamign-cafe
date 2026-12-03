@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, Gamepad2, Monitor, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getGames } from '../firebase/firestore';
+import { usePageSEO } from '../hooks/usePageSEO';
 import './Games.css';
 
 const CATEGORIES = ['All', 'Sports', 'Open World', 'Multiplayer', 'Racing'];
@@ -36,6 +37,11 @@ const GAME_EMOJIS = {
 };
 
 export default function Games() {
+  usePageSEO({
+    title: 'Game Library & Console Titles',
+    description: 'Explore 25+ popular game titles at TS Gaming Café Waluj including EA Sports FC 25, GTA V, WWE 2K24, Tekken, Mortal Kombat, and Gran Turismo.',
+  });
+
   const [games, setGames] = useState(FALLBACK_GAMES);
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');

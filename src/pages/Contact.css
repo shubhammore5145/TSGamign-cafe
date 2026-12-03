@@ -100,7 +100,7 @@
 
 .contact-social__btn:hover {
   border-color: var(--social-color, var(--color-primary));
-  background: rgba(0,0,0,0.2);
+  background: #fff7ed;
 }
 
 .contact-social__icon {
@@ -162,4 +162,22 @@
 
 @media (max-width: 900px) {
   .contact-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .contact-page {
+    padding-top: calc(60px + 1.25rem);
+    padding-bottom: 2.5rem;
+  }
+  .contact-card {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .contact-form {
+    padding: 16px 14px;
+  }
+  .contact-ctas .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }

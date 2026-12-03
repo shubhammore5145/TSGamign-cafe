@@ -42,6 +42,7 @@ import {
 import { isAdminLoggedIn, isStaffLoggedIn, getStaffUser } from '../../utils/adminAuth';
 import { useToast } from '../../context/ToastContext';
 import { processAndCompressImage, MAX_IMAGE_SIZE_KB } from '../../utils/imageCompressor';
+import { autoSendFoodBill, generateFoodWhatsAppMessage } from '../../services/whatsappAutoService';
 import './AdminFood.css';
 
 // Available preset images for quick selection
@@ -101,6 +102,7 @@ export default function AdminFood() {
   const [cart, setCart] = useState([]);
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [autoSendWhatsApp, setAutoSendWhatsApp] = useState(true);
   const [tableOrStation, setTableOrStation] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('cash'); // 'cash' | 'upi'
   const [isProcessingSale, setIsProcessingSale] = useState(false);
@@ -465,6 +467,22 @@ export default function AdminFood() {
       setCustomerName('');
       setCustomerPhone('');
       setTableOrStation('');
+
+      // Auto-send WhatsApp Bill to Customer if 10-digit mobile is provided
+      if (autoSendWhatsApp && salePayload.customerPhone && salePayload.customerPhone.length === 10) {
+        try {
+          const waResult = await autoSendFoodBill(completedObj);
+          if (waResult?.success) {
+            if (waResult.background) {
+              toast.success('WhatsApp Bill Sent! 📱', `Bill sent automatically to +91 ${salePayload.customerPhone}`);
+            } else {
+              toast.info('WhatsApp Opened 📱', `Receipt link opened for +91 ${salePayload.customerPhone}`);
+            }
+          }
+        } catch (waErr) {
+          console.warn('[Auto WhatsApp Bill error]:', waErr);
+        }
+      }
     } catch (err) {
       toast.error('Sale Error', err.message || 'Failed to record sale.');
     } finally {
@@ -472,41 +490,7 @@ export default function AdminFood() {
     }
   };
 
-  // Formats WhatsApp Receipt Message for Cafe POS
-  const generateFoodWhatsAppMessage = (sale) => {
-    if (!sale) return '';
-    const invoiceNum = sale.id ? String(sale.id).slice(-6).toUpperCase() : String(Date.now()).slice(-6);
-    const paymentBadge = sale.paymentMethod === 'cash' ? '💵 Paid via Cash' : '📱 Paid via UPI';
-    const operatorName = (sale.handledBy || 'Staff').replace(/\s*\(Staff\)/gi, '');
-
-    const itemLines = (sale.items || [])
-      .map(
-        (i, idx) =>
-          `  ${idx + 1}. *${i.name}*\n     ${i.quantity} × ₹${i.price} = *₹${i.subtotal}*`
-      )
-      .join('\n');
-
-    return `🍟 *TS GAMING CAFÉ — FOOD & DRINKS BILL* 🥤
-━━━━━━━━━━━━━━━━━━━━━━
-🧾 *Bill No:* #TS-F${invoiceNum}
-📅 *Date:* ${sale.date} (${sale.time || ''})
-👤 *Customer:* ${sale.customerName || 'Walk-in Gamer'}
-🎮 *Table / Station:* ${sale.tableOrStation || 'Counter Desk'}
-━━━━━━━━━━━━━━━━━━━━━━
-📋 *ITEMS BILLED:*
-${itemLines}
-
-━━━━━━━━━━━━━━━━━━━━━━
-💰 *Grand Total:* ₹${Number(sale.totalAmount || 0).toLocaleString('en-IN')}
-💳 *Payment Mode:* ${paymentBadge} ✅
-👨‍💼 *Billed By:* ${operatorName}
-
-📍 *TS Gaming Café*, Waluj, Chhatrapati Sambhajinagar
-📞 *Helpline / Orders:* +91 79724 30951
-🙏 _Thank you for ordering! Enjoy your gaming session!_ 🚀🎮`;
-  };
-
-  // WhatsApp Bill Generator URL
+  // WhatsApp Bill Generator URL (Manual / Direct link)
   const getWhatsAppReceiptUrl = (sale) => {
     if (!sale) return '';
     const cleanPhone = (sale.customerPhone || '').replace(/\D/g, '').slice(-10);
@@ -515,6 +499,34 @@ ${itemLines}
       return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`;
     }
     return `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  };
+
+  // Trigger WhatsApp send for a bill (direct background or 1-click fallback)
+  const handleSendWhatsAppBill = async (sale) => {
+    if (!sale) return;
+    const cleanPhone = (sale.customerPhone || '').replace(/\D/g, '').slice(-10);
+    if (!cleanPhone || cleanPhone.length !== 10) {
+      toast.info('Opening WhatsApp...', 'No 10-digit number. Opening pre-filled WhatsApp.');
+      window.open(getWhatsAppReceiptUrl(sale), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    try {
+      toast.info('Sending WhatsApp...', `Sending bill to +91 ${cleanPhone}`);
+      const res = await autoSendFoodBill(sale);
+      if (res?.success) {
+        if (res.background) {
+          toast.success('WhatsApp Delivered! 📱', `Bill sent automatically to +91 ${cleanPhone}`);
+        } else {
+          toast.success('WhatsApp Opened 📱', `Receipt opened for +91 ${cleanPhone}`);
+        }
+      } else {
+        window.open(getWhatsAppReceiptUrl(sale), '_blank', 'noopener,noreferrer');
+      }
+    } catch (err) {
+      console.warn('Manual WhatsApp send error:', err);
+      window.open(getWhatsAppReceiptUrl(sale), '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (
@@ -946,42 +958,21 @@ ${itemLines}
               width: '100%',
               minWidth: 0,
             }}>
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '8px',
-                width: '100%',
-              }}>
-                <h2 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: 0 }}>
+              <div className="admin-pos-header-row">
+                <h2 className="admin-pos-header-title">
                   Select Items to Bill
                 </h2>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="admin-pos-header-actions">
                   {isAdmin && (
                     <button
                       type="button"
                       onClick={handleOpenAdd}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        padding: '5px 10px',
-                        borderRadius: '8px',
-                        background: 'linear-gradient(135deg, #ff5500 0%, #ff8800 100%)',
-                        border: 'none',
-                        color: '#fff',
-                        fontSize: '0.75rem',
-                        fontWeight: 800,
-                        cursor: 'pointer',
-                        boxShadow: '0 2px 8px rgba(255, 85, 0, 0.35)',
-                        whiteSpace: 'nowrap',
-                      }}
+                      className="admin-pos-add-btn"
                     >
-                      <Plus size={13} /> Add Product
+                      <Plus size={14} /> <span>Add Product</span>
                     </button>
                   )}
-                  <span style={{ fontSize: '0.78rem', color: '#ff7700', fontWeight: 700 }}>
+                  <span className="admin-pos-count-badge">
                     ({filteredItems.length})
                   </span>
                 </div>
@@ -1242,7 +1233,7 @@ ${itemLines}
                 </div>
                 <div>
                   <label style={{ fontSize: '0.75rem', fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: '4px' }}>
-                    Phone (for WhatsApp Bill)
+                    Phone (Auto WhatsApp Bill)
                   </label>
                   <input
                     type="tel"
@@ -1253,6 +1244,26 @@ ${itemLines}
                     className="admin-form-input"
                     style={{ fontSize: '0.85rem', padding: '6px 10px', width: '100%' }}
                   />
+                  {customerPhone.length === 10 && (
+                    <label style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      fontSize: '0.7rem',
+                      color: '#22c55e',
+                      fontWeight: 700,
+                      marginTop: '4px',
+                      cursor: 'pointer',
+                    }}>
+                      <input
+                        type="checkbox"
+                        checked={autoSendWhatsApp}
+                        onChange={(e) => setAutoSendWhatsApp(e.target.checked)}
+                        style={{ accentColor: '#22c55e', cursor: 'pointer' }}
+                      />
+                      <span>⚡ Auto-send bill to WhatsApp</span>
+                    </label>
+                  )}
                 </div>
               </div>
 
@@ -1386,10 +1397,9 @@ ${itemLines}
                   >
                     <Receipt size={14} /> View & Print Slip
                   </button>
-                  <a
-                    href={getWhatsAppReceiptUrl(lastCompletedSale)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => handleSendWhatsAppBill(lastCompletedSale)}
                     className="btn"
                     style={{
                       background: '#25d366',
@@ -1402,11 +1412,12 @@ ${itemLines}
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: 6,
-                      textDecoration: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
                     }}
                   >
                     <MessageCircle size={14} /> WhatsApp Bill
-                  </a>
+                  </button>
                 </div>
               </div>
             )}
@@ -1545,16 +1556,15 @@ ${itemLines}
                           >
                             <Receipt size={12} /> Bill
                           </button>
-                          <a
-                            href={getWhatsAppReceiptUrl(sale)}
-                            target="_blank"
-                            rel="noreferrer"
+                          <button
+                            type="button"
+                            onClick={() => handleSendWhatsAppBill(sale)}
                             className="btn btn-ghost btn-sm"
                             style={{ color: '#25D366', padding: '4px 6px' }}
                             title="Send on WhatsApp"
                           >
                             <MessageCircle size={14} />
-                          </a>
+                          </button>
                           <button
                             type="button"
                             className="btn btn-ghost btn-sm"
@@ -1641,15 +1651,15 @@ ${itemLines}
                       >
                         <Receipt size={13} /> Bill
                       </button>
-                      <a
-                        href={getWhatsAppReceiptUrl(sale)}
-                        target="_blank"
-                        rel="noreferrer"
+                      <button
+                        type="button"
                         className="btn btn-sm"
                         style={{ background: '#25d366', color: '#fff', padding: '5px 8px' }}
+                        onClick={() => handleSendWhatsAppBill(sale)}
+                        title="Send on WhatsApp"
                       >
                         <MessageCircle size={14} />
-                      </a>
+                      </button>
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"
@@ -2378,10 +2388,9 @@ ${itemLines}
                 >
                   <Printer size={13} /> Print
                 </button>
-                <a
-                  href={getWhatsAppReceiptUrl(selectedBillSale)}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() => handleSendWhatsAppBill(selectedBillSale)}
                   className="btn btn-sm"
                   style={{
                     background: '#25d366',
@@ -2390,12 +2399,12 @@ ${itemLines}
                     alignItems: 'center',
                     gap: 5,
                     fontWeight: 700,
-                    textDecoration: 'none',
+                    cursor: 'pointer',
                   }}
                   title="Send via WhatsApp"
                 >
                   <MessageCircle size={13} /> WhatsApp
-                </a>
+                </button>
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"

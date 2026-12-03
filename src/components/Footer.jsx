@@ -1,15 +1,21 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Phone, MapPin, Clock, Instagram, ExternalLink, Shield } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Phone, Mail, MapPin, Clock, Instagram, ExternalLink, Shield } from 'lucide-react';
 import './Footer.css';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const handleScroll = (id) => {
-    const el = document.querySelector(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (location.pathname !== '/') {
+      navigate('/' + id);
+    } else {
+      const el = document.querySelector(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -22,7 +28,14 @@ export default function Footer() {
           {/* ── Brand Column ── */}
           <div className="footer__brand-col">
             <Link to="/" className="footer__logo">
-              <img src="/images/logo.png" alt="TS Gaming Cafe" className="footer__logo-img" style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: '50%', flexShrink: 0, filter: 'drop-shadow(0 0 10px rgba(255, 85, 0, 0.4))' }} />
+              <img
+                src="/images/logo.png"
+                alt="TS Gaming Cafe"
+                className="footer__logo-img"
+                loading="lazy"
+                decoding="async"
+                style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: '50%', flexShrink: 0, filter: 'drop-shadow(0 0 10px rgba(255, 85, 0, 0.4))' }}
+              />
               <div className="footer__logo-info">
                 <div className="footer__logo-name">TS GAMING CAFE</div>
                 <div className="footer__logo-tagline">PLAY · COMPETE · BELONG</div>
@@ -46,13 +59,13 @@ export default function Footer() {
                 <li><Link to="/">Home</Link></li>
                 <li><Link to="/games">Games</Link></li>
                 <li><Link to="/setups">Setups</Link></li>
+                <li><Link to="/booking">Book Session</Link></li>
               </ul>
               <ul className="footer__links">
                 <li><a href="#pricing" onClick={(e) => { e.preventDefault(); handleScroll('#pricing'); }}>Pricing</a></li>
                 <li><a href="#food" onClick={(e) => { e.preventDefault(); handleScroll('#food'); }}>Food & Drinks</a></li>
                 <li><Link to="/gallery">Gallery</Link></li>
                 <li><Link to="/contact">Contact Us</Link></li>
-                <li><a href="#booking" onClick={(e) => { e.preventDefault(); handleScroll('#booking'); }}>Book Session</a></li>
               </ul>
             </div>
           </div>
@@ -73,6 +86,16 @@ export default function Footer() {
               </li>
               <li>
                 <div className="contact-icon-wrapper">
+                  <Mail size={15} />
+                </div>
+                <div>
+                  <a href="mailto:hello@tsgamingcafe.in" className="footer__phone-link">
+                    hello@tsgamingcafe.in
+                  </a>
+                </div>
+              </li>
+              <li>
+                <div className="contact-icon-wrapper">
                   <MapPin size={15} />
                 </div>
                 <div>
@@ -84,8 +107,8 @@ export default function Footer() {
                   <Clock size={15} />
                 </div>
                 <div>
-                  <div>Open : <strong>5:00 AM - 10:00 PM</strong></div>
-                  <div className="footer__last-booking">Last Booking : 9:00 PM</div>
+                  <div>Open : <strong>5:00 AM - 11:30 PM</strong></div>
+                  <div className="footer__last-booking">Last Booking : 10:30 PM</div>
                 </div>
               </li>
             </ul>

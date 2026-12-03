@@ -37,5 +37,11 @@
 }
 
 @media (max-width: 768px) {
-  .admin-setups-manage-grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-setups-manage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-setup-manage-card__image { height: 120px; }
+  .admin-setup-manage-card__body { padding: 10px; }
+}
+
+@media (max-width: 400px) {
+  .admin-setups-manage-grid { grid-template-columns: minmax(0, 1fr); }
 }

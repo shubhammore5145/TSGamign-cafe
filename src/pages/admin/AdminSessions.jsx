@@ -357,12 +357,16 @@ export function SessionCard({ session, onEnd, onExtend, onPause, onResume }) {
   }, [onEnd, session]);
 
   const { remaining, elapsed } = useSessionTimer(session, handleAlert);
+  const isCritical30s = remaining !== null && remaining <= 30_500 && remaining > 0;
   const isEndingSoon = remaining !== null && remaining <= 600_000 && remaining > 0;
   const isPaused = session.status === 'paused';
 
   return (
     <div className={`admin-session-card glass ${isEndingSoon && !isPaused ? 'neon-border-orange' : ''}`}
-      style={{ borderColor: isEndingSoon && !isPaused ? 'var(--color-warning)' : undefined }}>
+      style={{
+        borderColor: isCritical30s && !isPaused ? '#ef4444' : isEndingSoon && !isPaused ? 'var(--color-warning)' : undefined,
+        boxShadow: isCritical30s && !isPaused ? '0 0 22px rgba(239, 68, 68, 0.45)' : undefined,
+      }}>
       <div className="admin-session-card__header">
         <div className="admin-session-card__user">
           <img
@@ -376,7 +380,13 @@ export function SessionCard({ session, onEnd, onExtend, onPause, onResume }) {
             <div className="admin-session-card__setup">{session.setupName}</div>
           </div>
         </div>
-        {isEndingSoon && !isPaused && <AlertTriangle size={16} color="var(--color-warning)" />}
+        {isCritical30s && !isPaused ? (
+          <span className="badge" style={{ background: '#ef4444', color: '#fff', fontSize: '0.68rem', fontWeight: 900 }}>
+            🔔 30s LEFT
+          </span>
+        ) : (
+          isEndingSoon && !isPaused && <AlertTriangle size={16} color="var(--color-warning)" />
+        )}
         {isPaused && <span className="badge badge-warning" style={{ fontSize: '0.7rem' }}>PAUSED</span>}
       </div>
 
@@ -389,7 +399,7 @@ export function SessionCard({ session, onEnd, onExtend, onPause, onResume }) {
         </div>
         <div style={{ background: 'rgba(255,255,255,0.03)', padding: 'var(--space-sm)', borderRadius: 'var(--radius-sm)' }}>
           <div style={{ fontSize: '0.7rem', color: 'var(--color-text-dim)', marginBottom: 2, textTransform: 'uppercase' }}>Time Remaining</div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: isEndingSoon ? 'var(--color-warning)' : 'var(--color-accent)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: isCritical30s ? '#ef4444' : isEndingSoon ? 'var(--color-warning)' : 'var(--color-accent)' }}>
             {formatTime(remaining)}
           </div>
         </div>

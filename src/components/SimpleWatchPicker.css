@@ -431,13 +431,13 @@
   gap: 5px;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid #00f5d4;
-  background: linear-gradient(135deg, #00f5d4, #0891b2);
-  color: #000;
+  border: 1px solid #ff5500;
+  background: linear-gradient(135deg, #ff5500, #ff7700);
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 245, 212, 0.3);
+  box-shadow: 0 4px 15px rgba(255, 85, 0, 0.35);
   transition: all 0.15s;
 }
 

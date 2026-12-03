@@ -15,6 +15,7 @@ const Setups = lazy(() => import('./pages/Setups'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Booking = lazy(() => import('./pages/Booking'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin Protection & Layout
 import AdminRoute from './components/AdminRoute';
@@ -82,8 +83,8 @@ function AppContent() {
             <Route path="customers" element={<AdminCustomers />} />
           </Route>
 
-          {/* ── Fallback ── */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* ── 404 Not Found ── */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
 

@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Instagram, MessageCircle, Navigation, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useToast } from '../context/ToastContext';
+import { usePageSEO } from '../hooks/usePageSEO';
 import './Contact.css';
 
 const CONTACT_INFO = [
   { icon: MapPin,   label: 'Address',   value: 'TS Gaming Cafe, Waluj, Aurangabad, Maharashtra', link: 'https://maps.google.com/?q=TS+Gaming+Cafe+Waluj+Aurangabad' },
   { icon: Phone,    label: 'Phone',      value: '+91 79724 30951',      link: 'tel:+917972430951' },
   { icon: Mail,     label: 'Email',      value: 'hello@tsgamingcafe.in', link: 'mailto:hello@tsgamingcafe.in' },
-  { icon: Clock,    label: 'Hours',      value: 'Open Daily: 5:00 AM – 10:00 PM (Last Booking: 9:00 PM)', link: null },
+  { icon: Clock,    label: 'Hours',      value: 'Open Daily: 5:00 AM – 11:30 PM (Last Booking: 10:30 PM)', link: null },
 ];
 
 const SOCIAL = [
@@ -17,6 +18,11 @@ const SOCIAL = [
 ];
 
 export default function Contact() {
+  usePageSEO({
+    title: 'Contact Us & Location Directions',
+    description: 'Get in touch with TS Gaming Café in Waluj, Aurangabad. Phone: +91 79724 30951, Email: hello@tsgamingcafe.in. Open daily from 5:00 AM to 11:30 PM.',
+  });
+
   const toast = useToast();
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 

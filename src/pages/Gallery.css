@@ -27,25 +27,25 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .gallery-tab-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--color-text-primary);
-  border-color: rgba(34, 211, 238, 0.45);
+  background: #f1f5f9;
+  color: var(--color-text);
+  border-color: rgba(255, 85, 0, 0.45);
 }
 
 .gallery-tab-btn--active {
-  background: linear-gradient(135deg, #22d3ee, #0891b2);
-  color: #040806;
+  background: linear-gradient(135deg, #ff5500, #ff7700);
+  color: #ffffff;
   font-weight: 800;
   border-color: transparent;
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+  box-shadow: 0 0 16px rgba(255, 85, 0, 0.4);
 }
 
 /* Grid */
@@ -158,9 +158,9 @@
   letter-spacing: 0.08em;
   padding: 2px 8px;
   border-radius: var(--radius-full);
-  background: rgba(34, 211, 238, 0.18);
-  border: 1px solid rgba(34, 211, 238, 0.4);
-  color: #22d3ee;
+  background: rgba(255, 85, 0, 0.18);
+  border: 1px solid rgba(255, 85, 0, 0.4);
+  color: #ff5500;
 }
 
 .gallery-item__label {

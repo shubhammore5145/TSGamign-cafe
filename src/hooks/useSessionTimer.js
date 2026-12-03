@@ -7,16 +7,16 @@ import { tsToDate } from '../firebase/firestore';
  * Remaining = sessionEndTime - Date.now() — survives refresh/reconnect.
  *
  * @param {Object|null} session - Firestore session document
- * @param {Function} onAlert - (alertType: '10min'|'5min'|'ended') => void
+ * @param {Function} onAlert - (alertType: '10min'|'5min'|'30sec'|'ended') => void
  */
 export function useSessionTimer(session, onAlert) {
   const [times, setTimes] = useState({ remaining: null, elapsed: null });
-  const alertFired = useRef({ tenMin: false, fiveMin: false, ended: false });
+  const alertFired = useRef({ tenMin: false, fiveMin: false, thirtySec: false, ended: false });
 
   useEffect(() => {
     if (!session) {
       setTimes({ remaining: null, elapsed: null });
-      alertFired.current = { tenMin: false, fiveMin: false, ended: false };
+      alertFired.current = { tenMin: false, fiveMin: false, thirtySec: false, ended: false };
       return;
     }
 
@@ -24,6 +24,7 @@ export function useSessionTimer(session, onAlert) {
     alertFired.current = {
       tenMin: session.alerts?.tenMin || false,
       fiveMin: session.alerts?.fiveMin || false,
+      thirtySec: session.alerts?.thirtySec || false,
       ended: session.status === 'completed',
     };
 
@@ -52,9 +53,13 @@ export function useSessionTimer(session, onAlert) {
         alertFired.current.tenMin = true;
         onAlert?.('10min');
       }
-      if (rem <= 300_000 && rem > 0 && !alertFired.current.fiveMin) {
+      if (rem <= 300_000 && rem > 30_500 && !alertFired.current.fiveMin) {
         alertFired.current.fiveMin = true;
         onAlert?.('5min');
+      }
+      if (rem <= 30_500 && rem > 0 && !alertFired.current.thirtySec) {
+        alertFired.current.thirtySec = true;
+        onAlert?.('30sec');
       }
       if (rem <= 0 && !alertFired.current.ended) {
         alertFired.current.ended = true;

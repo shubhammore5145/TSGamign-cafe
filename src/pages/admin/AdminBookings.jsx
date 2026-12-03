@@ -670,12 +670,13 @@ export default function AdminBookings() {
   // Active Time Section for Matrix Board
   const [activeTimeRange, setActiveTimeRange] = useState('all');
 
-  // Live timer tick to re-evaluate slots as time progresses (e.g. at :15 mins past the hour)
+  // Live timer tick: 1s when any active session exists (accurate final 30s countdown), 30s otherwise
   const [, setLiveTimeTick] = useState(0);
   useEffect(() => {
-    const timer = setInterval(() => setLiveTimeTick(t => t + 1), 30000);
+    const tickMs = activeSessions.length > 0 ? 1000 : 30000;
+    const timer = setInterval(() => setLiveTimeTick(t => t + 1), tickMs);
     return () => clearInterval(timer);
-  }, []);
+  }, [activeSessions.length]);
 
   // Date Navigation handlers
   const handlePrevDay = () => {
@@ -1485,9 +1486,17 @@ export default function AdminBookings() {
               <div className="minimal-live-chips">
                 {activeSessions.map(ses => {
                   const end = ses.sessionEndTime?.toDate ? ses.sessionEndTime.toDate() : new Date(ses.sessionEndTime);
-                  const minsLeft = Math.max(0, Math.round((end - new Date()) / 60000));
+                  const msLeft = Math.max(0, end - new Date());
+                  const secsLeft = Math.ceil(msLeft / 1000);
+                  const minsLeft = Math.max(0, Math.round(msLeft / 60000));
+                  const isUnder30s = msLeft > 0 && msLeft <= 30500;
+                  const timeBadgeText = msLeft <= 60000 ? `${secsLeft}s left` : `${minsLeft}m left`;
                   return (
-                    <div key={ses.id} className="minimal-live-item">
+                    <div
+                      key={ses.id}
+                      className="minimal-live-item"
+                      style={isUnder30s ? { borderColor: '#ef4444', background: 'rgba(239, 68, 68, 0.14)' } : undefined}
+                    >
                       <span>
                         <strong>{ses.setupName}</strong> · {ses.userName}
                         {(ses.players > 1 || ses.playerCount > 1) && (
@@ -1496,7 +1505,12 @@ export default function AdminBookings() {
                           </span>
                         )}
                       </span>
-                      <span className="live-timer-text">⏱ {minsLeft}m left</span>
+                      <span
+                        className="live-timer-text"
+                        style={isUnder30s ? { color: '#fca5a5', fontWeight: 900 } : undefined}
+                      >
+                        {isUnder30s ? '🔔' : '⏱'} {timeBadgeText}
+                      </span>
                       <button
                         type="button"
                         className="live-mini-btn"

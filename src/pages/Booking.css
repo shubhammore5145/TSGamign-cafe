@@ -7,7 +7,7 @@
 .customer-booking-page {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: #090d16;
+  background-color: #f1f5f9;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -22,11 +22,11 @@
   max-width: 400px;
   min-height: 640px;
   max-height: 90vh;
-  background: #0f172a;
-  color: #ffffff;
+  background: #ffffff;
+  color: #0f172a;
   border-radius: 1.5rem;
-  border: 1px solid #1e293b;
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 85, 0, 0.12);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.1), 0 0 25px rgba(255, 85, 0, 0.08);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -36,18 +36,18 @@
 /* 100% Native Edge-to-Edge on Mobile Viewports */
 @media (max-width: 640px) {
   .customer-booking-page {
-    padding: 56px 0 0;
+    padding: 60px 0 0;
     align-items: stretch;
     min-height: 100dvh;
     height: 100dvh;
-    background-color: #0b1120;
+    background-color: #ffffff;
   }
   .customer-booking-frame {
     border-radius: 0;
     border: none;
     max-width: 100%;
-    min-height: calc(100dvh - 56px);
-    max-height: calc(100dvh - 56px);
+    min-height: calc(100dvh - 60px);
+    max-height: calc(100dvh - 60px);
     box-shadow: none;
   }
 
@@ -74,8 +74,8 @@
   display: flex;
   align-items: center;
   padding: 12px 14px;
-  background: #0f172a;
-  border-bottom: 1px solid #1e293b;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   z-index: 10;
   flex-shrink: 0;
 }
@@ -86,7 +86,7 @@
   border-radius: 8px;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,8 +96,8 @@
 }
 
 .header-back-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: #0f172a;
+  background: #f1f5f9;
 }
 
 .header-back-btn.hidden {
@@ -113,7 +113,7 @@
   font-size: 0.98rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
 }
 
@@ -125,7 +125,7 @@
 /* Top Progress Bar */
 .booking-progress-track {
   width: 100%;
-  background: #1e293b;
+  background: #e2e8f0;
   height: 3px;
   flex-shrink: 0;
 }
@@ -158,14 +158,14 @@
 .step-heading {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 2px;
   letter-spacing: -0.01em;
 }
 
 .step-subtitle {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0 0 14px;
 }
 
@@ -182,8 +182,8 @@
   gap: 8px;
   width: 100%;
   padding: 8px 10px;
-  background: #1e293b;
-  border: 1.5px solid #334155;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
@@ -192,14 +192,15 @@
 }
 
 .console-card-option:hover {
-  border-color: #64748b;
+  border-color: #cbd5e1;
+  background: #f1f5f9;
   transform: translateY(-1px);
 }
 
 .console-card-option.selected {
   border-color: #ff5500;
-  background: rgba(255, 85, 0, 0.14);
-  box-shadow: 0 0 12px rgba(255, 85, 0, 0.25);
+  background: #fff7ed;
+  box-shadow: 0 0 0 2px #ff5500, 0 4px 12px rgba(255, 85, 0, 0.15);
 }
 
 .console-card-icon,
@@ -207,11 +208,11 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #334155;
+  background: #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 1rem;
   flex-shrink: 0;
   transition: all 0.2s;
@@ -221,12 +222,12 @@
   width: 48px;
   height: 36px;
   object-fit: cover;
-  background: #0b1120;
+  background: #f1f5f9;
 }
 
 .console-card-option.selected .console-card-icon {
-  background: rgba(255, 85, 0, 0.35);
-  color: #ff8855;
+  background: rgba(255, 85, 0, 0.15);
+  color: #ff5500;
 }
 
 .console-card-option.selected .console-card-image {
@@ -241,7 +242,7 @@
 .console-card-title {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -250,7 +251,7 @@
 
 .console-card-sub {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: #64748b;
   margin: 1px 0 0;
   white-space: nowrap;
   overflow: hidden;
@@ -265,7 +266,7 @@
 .card-price-rate {
   font-size: 0.96rem;
   font-weight: 800;
-  color: #ff8855;
+  color: #ff5500;
   display: block;
   line-height: 1;
 }
@@ -285,7 +286,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #cbd5e1;
+  color: #ff5500;
   margin-bottom: 8px;
 }
 
@@ -317,41 +318,47 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-  border: 1.5px solid #334155;
+  border: 1.5px solid #e2e8f0;
   border-radius: 12px;
-  background: #111c2c;
-  color: #fff;
+  background: #f8fafc;
+  color: #0f172a;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
+.duration-option-card:hover {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+}
+
 .duration-option-card.selected {
   border-color: #ff5500;
-  background: rgba(255, 85, 0, 0.12);
-  box-shadow: 0 0 14px rgba(255, 85, 0, 0.18);
+  background: #fff7ed;
+  box-shadow: 0 0 0 2px #ff5500, 0 4px 12px rgba(255, 85, 0, 0.15);
 }
 
 .duration-option-title {
   font-size: 0.9rem;
   font-weight: 800;
+  color: #0f172a;
 }
 
 .duration-option-description {
   min-height: 1.1em;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.7rem;
 }
 
 .duration-option-price {
   margin-top: auto;
-  color: #ff8855;
+  color: #ff5500;
   font-size: 1rem;
   font-weight: 900;
 }
 
 .duration-option-price small {
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.65rem;
   font-weight: 600;
 }
@@ -359,10 +366,10 @@
 .duration-offer-badge {
   max-width: 100%;
   padding: 4px 6px;
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  border: 1px solid rgba(22, 163, 74, 0.35);
   border-radius: 6px;
-  background: rgba(34, 197, 94, 0.1);
-  color: #86efac;
+  background: #f0fdf4;
+  color: #16a34a;
   font-size: 0.62rem;
   font-weight: 800;
   line-height: 1.25;
@@ -371,10 +378,10 @@
 .booking-offer-summary {
   margin-top: 10px;
   padding: 9px 10px;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  border: 1px solid rgba(22, 163, 74, 0.3);
   border-radius: 9px;
-  background: rgba(34, 197, 94, 0.1);
-  color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
   font-size: 0.74rem;
   font-weight: 800;
   line-height: 1.4;
@@ -388,16 +395,16 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px 12px;
-  border: 1px solid #334155;
+  border: 1.5px solid #e2e8f0;
   border-radius: 14px;
-  background: #111c2c;
+  background: #f8fafc;
 }
 
 .player-count-copy {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #ff8855;
+  color: #ff5500;
 }
 
 .player-count-copy div {
@@ -407,12 +414,12 @@
 }
 
 .player-count-copy strong {
-  color: #fff;
+  color: #0f172a;
   font-size: 0.9rem;
 }
 
 .player-count-copy span {
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.68rem;
 }
 
@@ -425,7 +432,7 @@
 
 .player-count-control > strong {
   min-width: 28px;
-  color: #fff;
+  color: #0f172a;
   font-size: 1.15rem;
   text-align: center;
 }
@@ -433,14 +440,20 @@
 .player-count-button {
   width: 38px;
   height: 38px;
-  border: 1px solid #475569;
+  border: 1.5px solid #cbd5e1;
   border-radius: 9px;
-  background: #1e293b;
-  color: #fff;
+  background: #ffffff;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: all 0.15s;
+}
+
+.player-count-button:hover:not(:disabled) {
+  border-color: #ff5500;
+  color: #ff5500;
 }
 
 .player-count-button:disabled {
@@ -456,13 +469,13 @@
   padding: 12px;
   border: 1px solid rgba(255, 85, 0, 0.25);
   border-radius: 10px;
-  background: rgba(255, 85, 0, 0.08);
-  color: #cbd5e1;
+  background: #fff7ed;
+  color: #0f172a;
   font-size: 0.84rem;
 }
 
 .player-total-preview strong {
-  color: #ff8855;
+  color: #ff5500;
   font-size: 1.1rem;
 }
 
@@ -470,9 +483,9 @@
 .calendar-picker {
   margin-bottom: 16px;
   padding: 10px;
-  border: 1px solid #334155;
+  border: 1.5px solid #e2e8f0;
   border-radius: 12px;
-  background: #111c2c;
+  background: #f8fafc;
 }
 
 .calendar-picker-header {
@@ -480,7 +493,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 10px;
-  color: #fff;
+  color: #0f172a;
   font-size: 0.86rem;
 }
 
@@ -495,10 +508,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #334155;
+  border: 1.5px solid #cbd5e1;
   border-radius: 7px;
-  background: #1e293b;
-  color: #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
   cursor: pointer;
 }
 
@@ -516,7 +529,7 @@
 
 .calendar-weekdays {
   margin-bottom: 4px;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.65rem;
   font-weight: 700;
 }
@@ -532,14 +545,14 @@
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: #e2e8f0;
+  color: #0f172a;
   font: inherit;
   font-size: 0.75rem;
   cursor: pointer;
 }
 
 .calendar-day-button.outside-month {
-  color: #64748b;
+  color: #cbd5e1;
 }
 
 .calendar-day-button.today {
@@ -554,7 +567,7 @@
 }
 
 .calendar-day-button:disabled {
-  color: #475569;
+  color: #cbd5e1;
   cursor: not-allowed;
 }
 
@@ -567,9 +580,9 @@
   width: 52px;
   height: 64px;
   border-radius: 12px;
-  border: 1.5px solid #334155;
-  background: #1e293b;
-  color: #94a3b8;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -580,15 +593,16 @@
 }
 
 .date-pill-btn:hover {
-  border-color: #64748b;
-  color: #fff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  background: #f1f5f9;
 }
 
 .date-pill-btn.selected {
   border-color: #ff5500;
-  background: rgba(255, 85, 0, 0.22);
+  background: #ff5500;
   color: #ffffff;
-  box-shadow: 0 0 10px rgba(255, 85, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(255, 85, 0, 0.35);
 }
 
 .date-pill-day {
@@ -603,7 +617,7 @@
 }
 
 .date-pill-btn.selected .date-pill-day {
-  color: #ff8855;
+  color: #ffffff;
 }
 
 /* Duration Row */
@@ -613,27 +627,27 @@
   align-items: center;
   margin-bottom: 14px;
   padding: 8px 12px;
-  background: rgba(30, 41, 59, 0.6);
+  background: #f8fafc;
   border-radius: 12px;
-  border: 1px solid #334155;
+  border: 1.5px solid #e2e8f0;
 }
 
 .duration-stepper {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: #0f172a;
+  background: #ffffff;
   border-radius: 8px;
   padding: 3px;
-  border: 1px solid #334155;
+  border: 1.5px solid #cbd5e1;
 }
 
 .stepper-btn {
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  background: #334155;
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
   border: none;
   display: flex;
   align-items: center;
@@ -643,7 +657,7 @@
 }
 
 .stepper-btn:hover:not(:disabled) {
-  background: #475569;
+  background: #e2e8f0;
 }
 
 .stepper-btn:disabled {
@@ -656,7 +670,7 @@
   text-align: center;
   font-weight: 800;
   font-size: 0.8rem;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 /* Available Slots Grid */
@@ -669,9 +683,9 @@
 .time-slot-btn {
   padding: 9px 4px;
   border-radius: 10px;
-  background: #1e293b;
-  border: 1.5px solid #334155;
-  color: #cbd5e1;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  color: #0f172a;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -680,24 +694,24 @@
 }
 
 .time-slot-btn:hover:not(:disabled) {
-  border-color: #64748b;
-  background: #273549;
+  border-color: #ff5500;
+  background: #fff7ed;
 }
 
 .time-slot-btn.selected {
   background: #ff5500;
   border-color: #ff5500;
   color: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 85, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(255, 85, 0, 0.35);
 }
 
 .time-slot-btn.booked {
-  background: rgba(15, 23, 42, 0.8);
-  border-color: #1e293b;
-  color: #475569;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
   text-decoration: line-through;
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 
 /* ── STEP 3: CUSTOMER DETAILS (Compact) ── */
@@ -716,7 +730,7 @@
 .field-label {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: #475569;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -733,17 +747,17 @@
   left: 12px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: #64748b;
   pointer-events: none;
 }
 
 .customer-text-input {
   width: 100%;
   height: 42px;
-  background: #1e293b;
-  border: 1.5px solid #334155;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
   border-radius: 10px;
-  color: #ffffff;
+  color: #0f172a;
   padding: 0 12px;
   font-size: 0.88rem;
   outline: none;
@@ -764,8 +778,8 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background: rgba(34, 197, 94, 0.08);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
   border-radius: 10px;
   cursor: pointer;
   user-select: none;
@@ -773,7 +787,7 @@
 
 .whatsapp-optin-text {
   font-size: 0.76rem;
-  color: #e2e8f0;
+  color: #166534;
   font-weight: 600;
 }
 
@@ -782,8 +796,8 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(255, 85, 0, 0.15);
-  color: #ff8855;
+  background: rgba(255, 85, 0, 0.12);
+  color: #ff5500;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -792,21 +806,21 @@
 
 /* Receipt Card */
 .receipt-card {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
   border-radius: 14px;
   padding: 14px;
   margin-bottom: 12px;
-  box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .receipt-header-title {
   font-size: 0.98rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   padding-bottom: 8px;
   margin: 0 0 10px;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .receipt-item-row {
@@ -818,19 +832,19 @@
 }
 
 .receipt-item-label {
-  color: #94a3b8;
+  color: #64748b;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
 .receipt-item-val {
-  color: #ffffff;
+  color: #0f172a;
   font-weight: 600;
 }
 
 .receipt-divider-dashed {
-  border-top: 1px dashed #475569;
+  border-top: 1px dashed #cbd5e1;
   margin: 10px 0 8px;
 }
 
@@ -843,7 +857,7 @@
 .receipt-total-label {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .receipt-total-val {
@@ -866,18 +880,19 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1.5px solid #334155;
-  background: #1e293b;
-  color: #cbd5e1;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
   font-size: 0.82rem;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .checkout-pay-option.active {
-  border-color: #22d3ee;
-  background: rgba(34, 211, 238, 0.1);
-  color: #ffffff;
+  border-color: #ff5500;
+  background: #fff7ed;
+  color: #ff5500;
+  font-weight: 700;
 }
 
 /* ── STICKY BOTTOM ACTION BAR (Compact) ── */
@@ -886,9 +901,10 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
   padding: 10px 14px;
   z-index: 20;
 }
@@ -921,8 +937,8 @@
 }
 
 .main-action-step-btn:disabled {
-  background: #334155;
-  color: #64748b;
+  background: #e2e8f0;
+  color: #94a3b8;
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -946,7 +962,7 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.15);
   color: #10b981;
   display: flex;
   align-items: center;
@@ -958,13 +974,13 @@
 .success-booking-title {
   font-size: 1.25rem;
   font-weight: 900;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 4px;
 }
 
 .success-booking-desc {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0 0 16px;
 }
 
@@ -992,9 +1008,9 @@
 .btn-book-another {
   height: 40px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -1035,7 +1051,7 @@
   display: block;
   font-size: 0.62rem;
   font-weight: 800;
-  color: #22d3ee;
+  color: #ff7700;
   margin-top: 2px;
 }
 

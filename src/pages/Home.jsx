@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
+import { usePageSEO } from '../hooks/usePageSEO';
 import { useAuth } from '../context/AuthContext';
 import {
   createBooking,
@@ -101,6 +102,11 @@ function time12To24(time12Str) {
 }
 
 export default function Home() {
+  usePageSEO({
+    title: 'PlayStation & Sim Racing Lounge',
+    description: 'Welcome to TS Gaming Café in Waluj, Aurangabad. Experience PS5, PS4 Pro, PS2 classic group battles, and racing simulators. Book your session online!',
+  });
+
   const toast = useToast();
   const { user, userDoc, loading: authLoading } = useAuth();
 
@@ -177,14 +183,19 @@ export default function Home() {
     };
   }, []);
 
-  // Handle URL hash navigation on mount
+  // Handle URL hash navigation on mount & hash change
   useEffect(() => {
-    if (window.location.hash) {
-      const el = document.querySelector(window.location.hash);
-      if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120);
+    const handleHashScroll = () => {
+      if (window.location.hash) {
+        const el = document.querySelector(window.location.hash);
+        if (el) {
+          setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120);
+        }
       }
-    }
+    };
+    handleHashScroll();
+    window.addEventListener('hashchange', handleHashScroll);
+    return () => window.removeEventListener('hashchange', handleHashScroll);
   }, []);
 
   // Helper: Get Live Current Time in 12h format
@@ -565,8 +576,8 @@ export default function Home() {
             <div className="hero-banner__left">
               <h1 className="hero-banner__headline">
                 <span className="hl-line">YOUR GAME.</span>
-                <span className="hl-line">YOUR TIME.</span>
-                <span className="hl-line hl-line--orange">YOUR PLACE.</span>
+                <span className="hl-line hl-line--orange">YOUR TIME.</span>
+                <span className="hl-line">YOUR PLACE.</span>
               </h1>
             </div>
 
@@ -594,8 +605,8 @@ export default function Home() {
                   </div>
                   <div>
                     <div className="hero-card__label">Open Daily</div>
-                    <div className="hero-card__value">5:00 AM - 10:00 PM</div>
-                    <div className="hero-card__sub-warning">Last Booking: 9:00 PM</div>
+                    <div className="hero-card__value">5:00 AM - 11:30 PM</div>
+                    <div className="hero-card__sub-warning">Last Booking: 10:30 PM</div>
                   </div>
                 </div>
 
@@ -668,7 +679,14 @@ export default function Home() {
                   onClick={() => setSelectedStationId(station.id)}
                 >
                   <div className="station-card__img-box">
-                    <img src={station.image} alt={station.name} className="station-card__img" />
+                    <img
+                      src={station.image}
+                      alt={station.name}
+                      className="station-card__img"
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => { e.currentTarget.src = '/images/ps5.jpg'; }}
+                    />
                     <span className="station-card__badge">{station.badge}</span>
                   </div>
 
@@ -786,6 +804,8 @@ export default function Home() {
                             src={station.image}
                             alt={station.name}
                             className="wizard-station-card-img"
+                            loading="lazy"
+                            decoding="async"
                             onError={(e) => { e.target.src = '/images/ps5.jpg'; }}
                           />
                           {station.badge && (
@@ -1199,6 +1219,8 @@ export default function Home() {
                             src={item.image || '/images/more-items.jpg'}
                             alt={item.name}
                             className="wizard-food-card-img"
+                            loading="lazy"
+                            decoding="async"
                             onError={(e) => { e.target.src = '/images/more-items.jpg'; }}
                           />
                           <span className="wizard-food-card-name">{item.name}</span>
@@ -1541,7 +1563,14 @@ export default function Home() {
               {stations.map((station) => (
                 <div key={station.id} className="price-card">
                   <div className="price-card__header">
-                    <img src={station.image} alt={station.name} className="price-card__img" />
+                    <img
+                      src={station.image}
+                      alt={station.name}
+                      className="price-card__img"
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => { e.currentTarget.src = '/images/ps5.jpg'; }}
+                    />
                     <div>
                       <h3 className="price-card__title">{station.name}</h3>
                       {station.badge && (
@@ -1594,6 +1623,8 @@ export default function Home() {
                       src={item.image || '/images/more-items.jpg'}
                       alt={item.name}
                       className="food-card__img"
+                      loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.target.src = '/images/more-items.jpg';
                       }}

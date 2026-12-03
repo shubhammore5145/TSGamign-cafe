@@ -38,10 +38,14 @@ export default function AdminTimer() {
 function LargeTimerCard({ session }) {
   const { remaining, elapsed } = useSessionTimer(session, null);
   const isEnded = remaining !== null && remaining <= 0;
+  const isCritical30s = remaining !== null && remaining <= 30_500 && remaining > 0;
   const isEndingSoon = remaining !== null && remaining <= 600_000 && remaining > 0;
 
   return (
-    <div className={`admin-large-timer-card glass ${isEndingSoon ? 'neon-border-orange' : ''}`}>
+    <div
+      className={`admin-large-timer-card glass ${isEndingSoon ? 'neon-border-orange' : ''}`}
+      style={isCritical30s ? { borderColor: '#ef4444', boxShadow: '0 0 28px rgba(239, 68, 68, 0.45)' } : undefined}
+    >
       
       {/* Decorative background glow if ending soon */}
       {isEndingSoon && <div className="admin-large-timer-card__glow" />}
@@ -70,7 +74,18 @@ function LargeTimerCard({ session }) {
           }}>
             {session.setupName}
           </div>
-          {isEndingSoon && (
+          {isCritical30s ? (
+            <div className="badge" style={{ 
+              background: '#ef4444', 
+              color: '#fff', 
+              fontWeight: 900,
+              fontSize: '1rem',
+              padding: '6px 14px',
+              animation: 'pulse 0.8s infinite'
+            }}>
+              <AlertTriangle size={16} style={{ marginRight: 6 }}/> 30s FINAL ALERT!
+            </div>
+          ) : isEndingSoon && (
             <div className="badge" style={{ 
               background: 'var(--color-warning)', 
               color: '#000', 
@@ -94,7 +109,10 @@ function LargeTimerCard({ session }) {
           <div className="admin-large-timer-card__timer-label">
             Time Remaining
           </div>
-          <div className={`admin-large-timer-card__time${isEndingSoon ? ' admin-large-timer-card__time--ending' : ''}`}>
+          <div
+            className={`admin-large-timer-card__time${isEndingSoon ? ' admin-large-timer-card__time--ending' : ''}`}
+            style={isCritical30s ? { color: '#ef4444' } : undefined}
+          >
             {formatTime(remaining)}
           </div>
         </div>

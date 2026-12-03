@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Monitor, Gamepad2, Glasses, Car, Filter, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSetups } from '../hooks/useSetups';
+import { usePageSEO } from '../hooks/usePageSEO';
 import './Setups.css';
 
 const TYPE_ICONS = {
@@ -77,6 +78,11 @@ const FALLBACK_SETUPS = [
 ];
 
 export default function Setups() {
+  usePageSEO({
+    title: 'Gaming Setups & Cockpits',
+    description: 'Explore our PlayStation 5, PS4 Pro 4K gaming stations, PS2 classic co-op consoles, and Sim Racing cockpit setups in Waluj, Aurangabad.',
+  });
+
   const { setups: liveSetups, loading, error } = useSetups();
   const [activeCategory, setActiveCategory] = useState('All');
 
@@ -160,7 +166,14 @@ function SetupCard({ setup }) {
       {/* Image */}
       <div className="setup-card__image-wrap">
         {setup.image ? (
-          <img src={setup.image} alt={setup.name} className="setup-card__image" />
+          <img
+            src={setup.image}
+            alt={setup.name}
+            className="setup-card__image"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => { e.currentTarget.src = '/images/ps5.jpg'; }}
+          />
         ) : (
           <div className="setup-card__image-placeholder">
             <Icon size={48} />

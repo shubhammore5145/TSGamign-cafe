@@ -24,6 +24,7 @@ import {
   adminLogout,
 } from '../../utils/adminAuth';
 import { subscribeToStaff } from '../../firebase/firestore';
+import { usePageSEO } from '../../hooks/usePageSEO';
 import './Admin.css';
 
 // Re-export for compatibility with other files
@@ -37,6 +38,11 @@ export {
 };
 
 export default function AdminLogin() {
+  usePageSEO({
+    title: 'Staff & Admin Login',
+    description: 'Portal login for TS Gaming Café administrators and cafe desk operators.',
+  });
+
   const [activeTab, setActiveTab] = useState('staff'); // 'staff' | 'admin'
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);

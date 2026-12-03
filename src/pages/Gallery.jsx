@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Gamepad2, Sparkles, ZoomIn } from 'lucide-react';
+import { usePageSEO } from '../hooks/usePageSEO';
 import './Gallery.css';
 
 const GALLERY_CATEGORIES = ['All', 'Games', 'Arena & Setups', 'Tournaments'];
@@ -24,6 +25,11 @@ const GALLERY_ITEMS = [
 ];
 
 export default function Gallery() {
+  usePageSEO({
+    title: 'Photo Gallery & Arena Moments',
+    description: 'Explore live photos of tournaments, gaming setups, LAN parties, and gamer community moments at TS Gaming Café Waluj, Aurangabad.',
+  });
+
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedImage, setSelectedImage] = useState(null);
 

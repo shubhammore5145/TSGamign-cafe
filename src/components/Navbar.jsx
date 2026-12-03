@@ -9,6 +9,23 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Close mobile drawer on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -143,9 +160,15 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ── Mobile Dropdown Menu ── */}
+      {/* ── Mobile Dropdown Menu with Backdrop ── */}
       {mobileOpen && (
-        <div className="navbar__mobile-drawer">
+        <>
+          <div
+            className="navbar__mobile-backdrop"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="navbar__mobile-drawer">
           <ul className="navbar__mobile-list">
             {navItems.map((item) => (
               <li key={item.label}>
@@ -202,7 +225,8 @@ export default function Navbar() {
             </div>
           </div>
         </div>
-      )}
-    </nav>
-  );
+      </>
+    )}
+  </nav>
+);
 }

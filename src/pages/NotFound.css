@@ -1,0 +1,153 @@
+/* ============================================================
+   TS GAMING CAFE — 404 NOT FOUND PAGE
+   ============================================================ */
+
+.notfound-page {
+  min-height: calc(100vh - var(--navbar-h));
+  min-height: calc(100dvh - var(--navbar-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--navbar-h) + 2rem) 1.5rem 4rem;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 85, 0, 0.08) 0%, transparent 60%), #ffffff;
+  color: #0f172a;
+  position: relative;
+  overflow: hidden;
+}
+
+.notfound-card {
+  max-width: 580px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 0 30px rgba(255, 85, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.notfound-glitch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 85, 0, 0.15);
+  border: 1px solid rgba(255, 85, 0, 0.4);
+  color: #ff7700;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.notfound-code {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 15vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 20%, #ff5500 70%, #ff8800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 85, 0, 0.5));
+  margin: 0 0 0.5rem;
+  letter-spacing: -2px;
+}
+
+.notfound-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.notfound-desc {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.notfound-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.notfound-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.9rem 1.6rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff5500 0%, #ff7700 100%);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(255, 85, 0, 0.45);
+  transition: all 0.25s ease;
+}
+
+.notfound-btn-primary:hover {
+  background: linear-gradient(135deg, #ff6600 0%, #ff8800 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 85, 0, 0.65);
+}
+
+.notfound-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.notfound-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.notfound-link-pill:hover {
+  background: #fff7ed;
+  border-color: #ff5500;
+  color: #ff5500;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .notfound-card {
+    padding: 2rem 1.25rem;
+  }
+  .notfound-links-row {
+    flex-direction: column;
+    width: 100%;
+  }
+  .notfound-link-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

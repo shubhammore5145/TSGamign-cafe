@@ -28,6 +28,7 @@ import {
 import UpiQrModal from '../components/UpiQrModal';
 import CustomerAuthModal from '../components/CustomerAuthModal';
 import { sendBookingWhatsAppAuto, getCustomerWhatsAppUrl } from '../utils/staffStats';
+import { usePageSEO } from '../hooks/usePageSEO';
 import './Booking.css';
 
 const DURATION_OPTIONS = [
@@ -74,6 +75,11 @@ const TIME_SLOTS = [
 ];
 
 export default function Booking() {
+  usePageSEO({
+    title: 'Book Your Gaming Session',
+    description: 'Reserve your PlayStation 5, PS4 Pro, PS2 classic, or Sim Racing cockpit online at TS Gaming Café Waluj. Instant booking with WhatsApp confirmation.',
+  });
+
   const toast = useToast();
   const { user, userDoc, loading: authLoading } = useAuth();
 
